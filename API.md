@@ -1,35 +1,44 @@
 # 📘 API Documentation
+
 ## The API features implemented in YourShop are :
+
 ### Authentication
+
 - User and Admin login using JWT.
 - OTP-based email verification and password reset.
 - Token-based protected routes.
 
 ### User API
+
 - Registration & Login.
 - Profile info fetching.
-- Password reset flow via OTP.     
-----for Admin----   
+- Password reset flow via OTP.  
+  ----for Admin----
 - Admin login.
 - Password change.
 - Admin-only product & order management.
 
 ### Product API
+
 - Add, update, remove, and search products.
 - Multiple image support.
 - Filtering, sorting, pagination.
 
 ### Order API
+
 - COD and Stripe payment options.
 - Order placement, Stripe session, and verification.
 - Admin order listing and status update with email notifications.
 
 ### Review API
+
 - Submit reviews with rating and comment.
 - Fetch all reviews for a product.
+
 ---
 
 ## Let's dive into the details for better understanding
+
 ## 🔐 Authentication
 
 Some routes require authentication via **Bearer Token**.
@@ -515,6 +524,8 @@ npm install express-async-handler validator crypto bcrypt nodemailer dotenv
 
 ---
 
+## 1. Place order (COD)
+
 **Endpoint:** `POST /place`  
 **Authentication:** User(JWT)  
 **Description:** Place an order with **Cash on Delivery (COD)**.
@@ -557,6 +568,8 @@ npm install express-async-handler validator crypto bcrypt nodemailer dotenv
 
 ---
 
+## 2. Place order (Stripe)
+
 **Endpoint:** `POST /stripe`  
 **Authentication:** User(JWT)  
 **Description:** Place an order with **Stripe Payment**.
@@ -582,6 +595,8 @@ Same as `/place` endpoint.
 ```
 
 ---
+
+## 3. Verify Stripe payment
 
 **Endpoint:** `POST /verifyStripe`  
 **Authentication:** User(JWT)  
@@ -622,6 +637,8 @@ Same as `/place` endpoint.
 
 ---
 
+## 4. Fetch all orders for admin
+
 **Endpoint:** `POST /list`  
 **Authentication:** Admin(JWT)  
 **Description:** Fetch **all orders** (Admin only)..
@@ -650,6 +667,8 @@ Same as `/place` endpoint.
 ```
 
 ---
+
+## 5. Fetch User's orders
 
 **Endpoint:** `POST /userorders`  
 **Authentication:** User(JWT)  
@@ -736,6 +755,8 @@ When order status is updated, a styled email is sent to the customer using **nod
 
 ---
 
+## 1. Get All review
+
 **Endpoint:** `GET /allReview`  
 **Description:** Get all review of product.
 
@@ -774,6 +795,8 @@ When order status is updated, a styled email is sent to the customer using **nod
 ```
 
 ---
+
+## 2. Add review
 
 **Endpoint:** `post /addReview`  
 **Authentication:** User(JWT)  
@@ -842,6 +865,8 @@ Authorization: Bearer <your_token>
 
 /api/cart
 
+## 1. Add to cart
+
 **Endpoint:** `POST /add`  
 **Authentication:** User(JWT)
 **Description:** Add to cart .
@@ -875,6 +900,8 @@ Authorization: Bearer <your_token>
 }
 ```
 
+## 2.Update Cart
+
 **Endpoint:** `POST /update`  
 **Authentication:** User(JWT)
 **Description:** Update Cart data .
@@ -900,9 +927,19 @@ Authorization: Bearer <your_token>
 }
 ```
 
+## 3. Get user cart
+
 **Endpoint:** `POST /get`  
-**Authentication:** User(JWT)
-**Description:** Update Cart data .
+**Authentication:** User(JWT)  
+**Description:** Get user Cart data .
+
+### Request Body:
+
+```json
+{
+  "userId": "string"
+}
+```
 
 ### Response:
 
