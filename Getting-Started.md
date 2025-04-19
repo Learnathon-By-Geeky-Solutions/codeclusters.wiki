@@ -1,4 +1,4 @@
-# 🚀 Getting Started with CodeClusters
+# 🚀 Getting Started with YourShop
 
 ## 📦 Prerequisites
 Make sure you have:
