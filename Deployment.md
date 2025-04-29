@@ -1,5 +1,5 @@
 
-# 🚀 Deployment Guide
+# 🚀 Runbook & Deployment 
 
 This guide explains how to deploy the project which consists of three folders: `admin`, `frontend`, and `backend`.
 
