@@ -111,7 +111,7 @@ npm start
 
 ---
 
-## ☁️ Deployment Suggestions
+## ☁️ Deployment 
 
 ### Render (Backend)
 
